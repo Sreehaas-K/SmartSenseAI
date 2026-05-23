@@ -1,0 +1,987 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Smart Sense – Login / Register</title>
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet"/>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=DM+Sans:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+
+  <style>
+  /* ═══════════════════════════════════════
+     CSS VARIABLES
+  ═══════════════════════════════════════ */
+  :root {
+    --clr-purple:       #7c3aed;
+    --clr-purple-mid:   #a855f7;
+    --clr-purple-light: #c4b5fd;
+    --clr-cyan:         #06b6d4;
+    --clr-cyan-light:   #67e8f9;
+    --clr-blue:         #3b82f6;
+    --clr-green:        #10b981;
+    --clr-red:          #ef4444;
+    --bg-body:          #f0eeff;
+    --bg-glass:         rgba(255,255,255,0.72);
+    --bg-input:         rgba(255,255,255,0.85);
+    --text-primary:     #1a1235;
+    --text-secondary:   #64748b;
+    --text-muted:       #94a3b8;
+    --border-glass:     rgba(255,255,255,0.55);
+    --shadow-card:      0 24px 64px rgba(124,58,237,0.18);
+    --gradient-hero:    linear-gradient(135deg,#ede9fe 0%,#cffafe 60%,#f0fdf4 100%);
+    --gradient-brand:   linear-gradient(90deg,#7c3aed,#06b6d4);
+    --gradient-btn:     linear-gradient(90deg,#7c3aed,#a855f7,#06b6d4);
+    --panel-bg:         linear-gradient(160deg,#4f1fcb 0%,#7c3aed 40%,#06b6d4 100%);
+  }
+
+  [data-theme="dark"] {
+    --bg-body:        #0f0a1e;
+    --bg-glass:       rgba(26,18,50,0.82);
+    --bg-input:       rgba(26,18,50,0.70);
+    --text-primary:   #f1f0ff;
+    --text-secondary: #a09ec4;
+    --text-muted:     #6b6890;
+    --border-glass:   rgba(124,58,237,0.22);
+    --shadow-card:    0 24px 64px rgba(0,0,0,0.55);
+    --gradient-hero:  linear-gradient(135deg,#0f0a1e 0%,#150d30 60%,#0a1628 100%);
+    --panel-bg:       linear-gradient(160deg,#2d0e8a 0%,#4f1fcb 40%,#0891b2 100%);
+  }
+
+  /* ═══════════════════════════════════════
+     BASE
+  ═══════════════════════════════════════ */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--gradient-hero);
+    min-height: 100vh;
+    color: var(--text-primary);
+    transition: background 0.3s, color 0.3s;
+    overflow-x: hidden;
+    position: relative;
+  }
+
+  /* ── Animated background blobs ── */
+  .bg-blob {
+    position: fixed; border-radius: 50%;
+    filter: blur(80px); opacity: 0.28;
+    animation: blobDrift 9s ease-in-out infinite;
+    pointer-events: none; z-index: 0;
+  }
+  .bg-blob-1 { width:520px;height:520px;background:radial-gradient(circle,#7c3aed,transparent);top:-100px;left:-120px;animation-delay:0s; }
+  .bg-blob-2 { width:420px;height:420px;background:radial-gradient(circle,#06b6d4,transparent);bottom:-80px;right:-80px;animation-delay:-4s; }
+  .bg-blob-3 { width:300px;height:300px;background:radial-gradient(circle,#a855f7,transparent);top:40%;left:50%;animation-delay:-7s; }
+
+  @keyframes blobDrift {
+    0%,100% { transform: scale(1) translate(0,0); }
+    33%      { transform: scale(1.1) translate(25px,-20px); }
+    66%      { transform: scale(0.93) translate(-18px,14px); }
+  }
+
+  /* Floating particles */
+  .particle {
+    position: fixed; border-radius: 50%;
+    animation: particleFloat linear infinite;
+    opacity: 0; pointer-events: none; z-index: 0;
+  }
+  @keyframes particleFloat {
+    0%   { transform:translateY(100vh) scale(0); opacity:0; }
+    10%  { opacity:0.55; }
+    90%  { opacity:0.25; }
+    100% { transform:translateY(-60px) scale(1); opacity:0; }
+  }
+
+  /* ═══════════════════════════════════════
+     TOP BAR
+  ═══════════════════════════════════════ */
+  .auth-topbar {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1rem 2rem;
+    background: rgba(255,255,255,0.12);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(255,255,255,0.18);
+  }
+  [data-theme="dark"] .auth-topbar { background: rgba(15,10,30,0.5); }
+
+  .auth-brand { display:flex; align-items:center; gap:0.55rem; text-decoration:none; }
+  .brand-icon {
+    width:36px; height:36px; border-radius:10px;
+    background: var(--gradient-brand);
+    display:flex; align-items:center; justify-content:center;
+    color:#fff; font-size:1rem;
+  }
+  .brand-text {
+    font-family:'Caveat',cursive; font-size:1.6rem; font-weight:700;
+    color: var(--clr-purple);
+  }
+  .brand-text span { color: var(--clr-cyan); }
+
+  .topbar-right { display:flex; align-items:center; gap:0.75rem; }
+  .topbar-home {
+    font-size:0.85rem; font-weight:500; color: var(--text-secondary);
+    text-decoration:none; display:flex; align-items:center; gap:0.35rem;
+    padding:0.4rem 0.9rem; border-radius:8px;
+    background: rgba(124,58,237,0.08); border:1px solid rgba(124,58,237,0.15);
+    transition:all 0.25s;
+  }
+  .topbar-home:hover { background: var(--clr-purple); color:#fff; }
+
+  .theme-toggle {
+    width:36px; height:36px; border-radius:9px; cursor:pointer;
+    background: rgba(124,58,237,0.1); border:1px solid rgba(124,58,237,0.2);
+    color: var(--clr-purple); font-size:0.95rem;
+    display:flex; align-items:center; justify-content:center; transition:all 0.3s;
+  }
+  .theme-toggle:hover { background: var(--clr-purple); color:#fff; }
+
+  /* ═══════════════════════════════════════
+     MAIN AUTH WRAPPER
+  ═══════════════════════════════════════ */
+  .auth-wrapper {
+    min-height: 100vh; display:flex; align-items:center; justify-content:center;
+    padding: 6rem 1rem 2rem; position:relative; z-index:1;
+  }
+
+  /* ═══════════════════════════════════════
+     AUTH CARD (split layout)
+  ═══════════════════════════════════════ */
+  .auth-card {
+    width: 100%; max-width: 960px;
+    display: flex; border-radius: 28px; overflow: hidden;
+    box-shadow: var(--shadow-card);
+    background: var(--bg-glass);
+    backdrop-filter: blur(24px);
+    border: 1px solid var(--border-glass);
+    animation: cardEntrance 0.7s cubic-bezier(0.22,1,0.36,1) both;
+  }
+  @keyframes cardEntrance {
+    from { opacity:0; transform:translateY(40px) scale(0.97); }
+    to   { opacity:1; transform:translateY(0) scale(1); }
+  }
+
+  /* ── Left decorative panel ── */
+  .auth-panel {
+    flex: 0 0 42%; background: var(--panel-bg);
+    padding: 3rem 2.5rem; display:flex; flex-direction:column;
+    justify-content:space-between; position:relative; overflow:hidden;
+  }
+
+  /* Neural network SVG background on panel */
+  .panel-neural {
+    position:absolute; inset:0; opacity:0.15;
+    pointer-events:none;
+  }
+
+  .panel-logo {
+    position:relative; z-index:2;
+    font-family:'Caveat',cursive; font-size:2rem; font-weight:700; color:#fff;
+  }
+  .panel-logo span { color: var(--clr-cyan-light); }
+
+  .panel-tagline {
+    position:relative; z-index:2; color:#fff;
+  }
+  .panel-tagline h2 {
+    font-family:'Space Grotesk',sans-serif;
+    font-size:1.6rem; font-weight:700; line-height:1.25; margin-bottom:0.75rem;
+  }
+  .panel-tagline p { font-size:0.88rem; color:rgba(255,255,255,0.75); line-height:1.7; }
+
+  .panel-stats {
+    position:relative; z-index:2;
+    display:flex; gap:1rem;
+  }
+  .pstat {
+    background:rgba(255,255,255,0.12);
+    backdrop-filter:blur(8px);
+    border:1px solid rgba(255,255,255,0.2);
+    border-radius:14px; padding:0.75rem 1rem; text-align:center; flex:1;
+  }
+  .pstat-num { font-family:'Space Grotesk',sans-serif; font-size:1.4rem; font-weight:700; color:#fff; }
+  .pstat-lbl { font-size:0.7rem; color:rgba(255,255,255,0.65); margin-top:0.15rem; }
+
+  /* Floating circles on panel */
+  .panel-circle {
+    position:absolute; border-radius:50%; border:1px solid rgba(255,255,255,0.15);
+    animation:panelCircle 6s ease-in-out infinite;
+  }
+  .pc1 { width:200px;height:200px; top:-60px; right:-60px; animation-delay:0s; }
+  .pc2 { width:140px;height:140px; bottom:80px; right:20px; animation-delay:-2s; }
+  .pc3 { width:80px; height:80px;  bottom:20px; left:20px;  animation-delay:-4s; }
+  @keyframes panelCircle {
+    0%,100% { transform:scale(1); opacity:0.6; }
+    50%      { transform:scale(1.08); opacity:0.3; }
+  }
+
+  /* ── Right form panel ── */
+  .auth-form-area {
+    flex: 1; padding: 2.5rem 2.5rem;
+    display:flex; flex-direction:column; justify-content:center;
+  }
+
+  /* Tabs: Login / Register */
+  .auth-tabs {
+    display:flex; gap:0.25rem; margin-bottom:2rem;
+    background: rgba(124,58,237,0.07);
+    border-radius:12px; padding:0.25rem;
+    border:1px solid var(--border-glass);
+  }
+  .auth-tab {
+    flex:1; padding:0.6rem 1rem; border-radius:10px; border:none;
+    font-family:'DM Sans',sans-serif; font-size:0.9rem; font-weight:600;
+    cursor:pointer; transition:all 0.3s; background:transparent;
+    color: var(--text-secondary);
+  }
+  .auth-tab.active {
+    background: var(--gradient-brand);
+    color:#fff;
+    box-shadow:0 4px 16px rgba(124,58,237,0.3);
+  }
+
+  /* Form title */
+  .form-title {
+    font-family:'Space Grotesk',sans-serif;
+    font-size:1.5rem; font-weight:700; color:var(--text-primary);
+    margin-bottom:0.25rem;
+  }
+  .form-subtitle { font-size:0.85rem; color:var(--text-secondary); margin-bottom:1.5rem; }
+
+  /* Form panes */
+  .form-pane { display:none; }
+  .form-pane.active { display:block; animation:paneIn 0.4s ease both; }
+  @keyframes paneIn {
+    from { opacity:0; transform:translateX(18px); }
+    to   { opacity:1; transform:translateX(0); }
+  }
+
+  /* Input group */
+  .ss-field { margin-bottom:1rem; }
+
+  .ss-label {
+    display:block; font-size:0.8rem; font-weight:600;
+    color:var(--text-secondary); margin-bottom:0.35rem;
+  }
+
+  .input-wrap { position:relative; }
+
+  .input-icon {
+    position:absolute; left:14px; top:50%; transform:translateY(-50%);
+    color:var(--clr-purple-light); font-size:1rem; pointer-events:none;
+    transition: color 0.25s;
+  }
+  .input-wrap:focus-within .input-icon { color:var(--clr-purple); }
+
+  .ss-input {
+    width:100%; height:46px; padding:0 14px 0 42px;
+    background:var(--bg-input);
+    border:1.5px solid var(--border-glass);
+    border-radius:12px; font-size:0.9rem; font-family:'DM Sans',sans-serif;
+    color:var(--text-primary); transition:all 0.3s; outline:none;
+  }
+  .ss-input::placeholder { color:var(--text-muted); }
+  .ss-input:focus {
+    border-color:var(--clr-purple);
+    box-shadow:0 0 0 3px rgba(124,58,237,0.14);
+    background:rgba(255,255,255,0.95);
+  }
+  [data-theme="dark"] .ss-input:focus { background:rgba(40,28,80,0.9); }
+
+  /* Toggle password eye */
+  .eye-toggle {
+    position:absolute; right:14px; top:50%; transform:translateY(-50%);
+    cursor:pointer; color:var(--text-muted); font-size:1rem; transition:color 0.25s;
+    background:none; border:none; padding:0;
+  }
+  .eye-toggle:hover { color:var(--clr-purple); }
+
+  /* Validation states */
+  .ss-input.is-valid   { border-color:#10b981 !important; }
+  .ss-input.is-invalid { border-color:#ef4444 !important; }
+  .field-msg { font-size:0.74rem; margin-top:0.3rem; padding-left:2px; display:none; }
+  .field-msg.show { display:block; }
+  .field-msg.ok  { color:#10b981; }
+  .field-msg.err { color:#ef4444; }
+
+  /* Password strength bar */
+  .strength-bar {
+    height:4px; border-radius:99px; margin-top:0.4rem;
+    background:rgba(124,58,237,0.1); overflow:hidden;
+  }
+  .strength-fill { height:100%; border-radius:99px; width:0%; transition:width 0.4s, background 0.4s; }
+  .strength-label { font-size:0.72rem; color:var(--text-muted); margin-top:0.25rem; }
+
+  /* Remember me / forgot */
+  .auth-meta { display:flex; align-items:center; justify-content:space-between; margin:0.75rem 0 1.25rem; }
+  .remember-wrap { display:flex; align-items:center; gap:0.45rem; }
+  .ss-check {
+    width:16px; height:16px; accent-color:var(--clr-purple); cursor:pointer;
+  }
+  .remember-label { font-size:0.82rem; color:var(--text-secondary); cursor:pointer; }
+  .forgot-link {
+    font-size:0.82rem; color:var(--clr-purple); text-decoration:none; font-weight:600;
+    transition:color 0.2s;
+  }
+  .forgot-link:hover { color:var(--clr-cyan); }
+
+  /* Submit button */
+  .ss-btn-submit {
+    width:100%; height:48px; border:none; border-radius:14px;
+    background: var(--gradient-btn); background-size:200% 100%;
+    color:#fff; font-size:0.95rem; font-weight:700;
+    font-family:'DM Sans',sans-serif; cursor:pointer;
+    display:flex; align-items:center; justify-content:center; gap:0.5rem;
+    transition:all 0.4s; box-shadow:0 4px 20px rgba(124,58,237,0.35);
+    position:relative; overflow:hidden;
+  }
+  .ss-btn-submit:hover {
+    background-position:right center;
+    transform:translateY(-2px);
+    box-shadow:0 8px 30px rgba(124,58,237,0.45);
+  }
+  .ss-btn-submit:active { transform:translateY(0); }
+  .ss-btn-submit .btn-ripple {
+    position:absolute; border-radius:50%; background:rgba(255,255,255,0.25);
+    width:0; height:0; transform:translate(-50%,-50%);
+    animation:ripple 0.6s ease-out; pointer-events:none;
+  }
+  @keyframes ripple {
+    to { width:200px; height:200px; opacity:0; }
+  }
+
+  /* Divider */
+  .auth-divider {
+    display:flex; align-items:center; gap:0.75rem; margin:1.25rem 0;
+    color:var(--text-muted); font-size:0.8rem;
+  }
+  .auth-divider::before, .auth-divider::after {
+    content:''; flex:1; height:1px; background:var(--border-glass);
+  }
+
+  /* Social login buttons */
+  .social-auth { display:flex; gap:0.75rem; }
+  .soc-btn {
+    flex:1; height:42px; border-radius:12px;
+    border:1.5px solid var(--border-glass);
+    background:var(--bg-input);
+    display:flex; align-items:center; justify-content:center; gap:0.5rem;
+    font-size:0.83rem; font-weight:600; cursor:pointer;
+    color:var(--text-secondary); transition:all 0.25s; text-decoration:none;
+  }
+  .soc-btn:hover { border-color:var(--clr-purple); color:var(--clr-purple); transform:translateY(-2px); }
+
+  /* Terms checkbox */
+  .terms-wrap { display:flex; align-items:flex-start; gap:0.5rem; margin-top:0.5rem; }
+  .terms-label { font-size:0.78rem; color:var(--text-secondary); line-height:1.5; }
+  .terms-label a { color:var(--clr-purple); text-decoration:none; font-weight:600; }
+  .terms-label a:hover { color:var(--clr-cyan); }
+
+  /* Switch link */
+  .switch-text { text-align:center; font-size:0.83rem; color:var(--text-secondary); margin-top:1rem; }
+  .switch-link { color:var(--clr-purple); font-weight:700; cursor:pointer; text-decoration:none; }
+  .switch-link:hover { color:var(--clr-cyan); }
+
+  /* ═══════════════════════════════════════
+     SUCCESS OVERLAY
+  ═══════════════════════════════════════ */
+  .success-overlay {
+    display:none; position:fixed; inset:0; z-index:999;
+    background:rgba(15,10,30,0.7); backdrop-filter:blur(8px);
+    align-items:center; justify-content:center;
+  }
+  .success-overlay.show { display:flex; }
+
+  .success-card {
+    background:var(--bg-glass); backdrop-filter:blur(24px);
+    border:1px solid var(--border-glass); border-radius:24px;
+    padding:3rem 2.5rem; text-align:center; max-width:360px;
+    box-shadow:var(--shadow-card);
+    animation:successPop 0.5s cubic-bezier(0.22,1,0.36,1) both;
+  }
+  @keyframes successPop {
+    from { opacity:0; transform:scale(0.85); }
+    to   { opacity:1; transform:scale(1); }
+  }
+  .success-icon {
+    width:72px; height:72px; border-radius:50%;
+    background: linear-gradient(135deg,#10b981,#06b6d4);
+    display:flex; align-items:center; justify-content:center;
+    font-size:2rem; color:#fff; margin:0 auto 1.25rem;
+    animation:successBounce 0.6s 0.3s cubic-bezier(0.36,0.07,0.19,0.97) both;
+  }
+  @keyframes successBounce {
+    0%,100% { transform:scale(1); }
+    40%     { transform:scale(1.2); }
+    60%     { transform:scale(0.95); }
+  }
+  .success-card h4 { font-family:'Space Grotesk',sans-serif; font-weight:700; margin-bottom:0.5rem; }
+  .success-card p  { font-size:0.88rem; color:var(--text-secondary); margin-bottom:1.5rem; }
+
+  .btn-go {
+    display:inline-flex; align-items:center; gap:0.5rem;
+    background:var(--gradient-btn); color:#fff; border:none;
+    border-radius:12px; padding:0.65rem 1.8rem; font-weight:700;
+    font-size:0.9rem; cursor:pointer; transition:all 0.3s;
+    box-shadow:0 4px 18px rgba(124,58,237,0.35); text-decoration:none;
+  }
+  .btn-go:hover { transform:translateY(-2px); color:#fff; }
+
+  /* ═══════════════════════════════════════
+     TOAST
+  ═══════════════════════════════════════ */
+  .ss-toast {
+    position:fixed; bottom:24px; right:24px; z-index:2000;
+    background:var(--text-primary); color:#fff;
+    border-left:4px solid var(--clr-purple); border-radius:12px;
+    padding:0.85rem 1.25rem; font-size:0.86rem; max-width:300px;
+    box-shadow:0 8px 32px rgba(0,0,0,0.25);
+    transform:translateX(120%); transition:transform 0.4s ease;
+  }
+  .ss-toast.show { transform:translateX(0); }
+
+  /* ═══════════════════════════════════════
+     RESPONSIVE
+  ═══════════════════════════════════════ */
+  @media (max-width: 768px) {
+    .auth-panel { display:none; }
+    .auth-card { border-radius:20px; }
+    .auth-form-area { padding:2rem 1.5rem; }
+    .auth-topbar { padding:0.75rem 1.25rem; }
+    .brand-text { font-size:1.4rem; }
+  }
+  @media (max-width: 480px) {
+    .auth-form-area { padding:1.5rem 1.25rem; }
+    .panel-stats    { display:none; }
+    .auth-tabs      { font-size:0.85rem; }
+  }
+  </style>
+</head>
+<body>
+
+<!-- Animated blobs -->
+<div class="bg-blob bg-blob-1"></div>
+<div class="bg-blob bg-blob-2"></div>
+<div class="bg-blob bg-blob-3"></div>
+
+<!-- ═══════════════════════════════════════
+     TOP BAR
+═══════════════════════════════════════ -->
+<div class="auth-topbar">
+  <a class="auth-brand" href="index.html">
+    <div class="brand-icon"><i class="bi bi-activity"></i></div>
+    <div class="brand-text">Smart<span>Sense</span></div>
+  </a>
+  <div class="topbar-right">
+    <a class="topbar-home" href="index.html"><i class="bi bi-arrow-left"></i> Back to Home</a>
+    <button class="theme-toggle" id="themeToggle" title="Toggle dark mode">
+      <i class="bi bi-moon-fill" id="themeIcon"></i>
+    </button>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     MAIN WRAPPER
+═══════════════════════════════════════ -->
+<div class="auth-wrapper">
+  <div class="auth-card">
+
+    <!-- ── Left decorative panel ── -->
+    <div class="auth-panel">
+      <!-- Decorative circles -->
+      <div class="panel-circle pc1"></div>
+      <div class="panel-circle pc2"></div>
+      <div class="panel-circle pc3"></div>
+
+      <!-- Neural net SVG -->
+      <svg class="panel-neural" viewBox="0 0 300 500" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+        <!-- Nodes -->
+        <circle cx="60"  cy="80"  r="6" fill="white"/>
+        <circle cx="150" cy="60"  r="6" fill="white"/>
+        <circle cx="240" cy="80"  r="6" fill="white"/>
+        <circle cx="40"  cy="180" r="5" fill="white"/>
+        <circle cx="120" cy="160" r="5" fill="white"/>
+        <circle cx="200" cy="160" r="5" fill="white"/>
+        <circle cx="260" cy="180" r="5" fill="white"/>
+        <circle cx="80"  cy="280" r="6" fill="white"/>
+        <circle cx="160" cy="260" r="6" fill="white"/>
+        <circle cx="240" cy="280" r="6" fill="white"/>
+        <circle cx="60"  cy="380" r="5" fill="white"/>
+        <circle cx="150" cy="360" r="5" fill="white"/>
+        <circle cx="240" cy="380" r="5" fill="white"/>
+        <!-- Connections -->
+        <line x1="60" y1="80" x2="120" y2="160" stroke="white" stroke-width="0.8"/>
+        <line x1="150" y1="60" x2="120" y2="160" stroke="white" stroke-width="0.8"/>
+        <line x1="150" y1="60" x2="200" y2="160" stroke="white" stroke-width="0.8"/>
+        <line x1="240" y1="80" x2="200" y2="160" stroke="white" stroke-width="0.8"/>
+        <line x1="40"  y1="180" x2="80"  y2="280" stroke="white" stroke-width="0.8"/>
+        <line x1="120" y1="160" x2="80"  y2="280" stroke="white" stroke-width="0.8"/>
+        <line x1="120" y1="160" x2="160" y2="260" stroke="white" stroke-width="0.8"/>
+        <line x1="200" y1="160" x2="160" y2="260" stroke="white" stroke-width="0.8"/>
+        <line x1="200" y1="160" x2="240" y2="280" stroke="white" stroke-width="0.8"/>
+        <line x1="260" y1="180" x2="240" y2="280" stroke="white" stroke-width="0.8"/>
+        <line x1="80"  y1="280" x2="60"  y2="380" stroke="white" stroke-width="0.8"/>
+        <line x1="80"  y1="280" x2="150" y2="360" stroke="white" stroke-width="0.8"/>
+        <line x1="160" y1="260" x2="150" y2="360" stroke="white" stroke-width="0.8"/>
+        <line x1="240" y1="280" x2="150" y2="360" stroke="white" stroke-width="0.8"/>
+        <line x1="240" y1="280" x2="240" y2="380" stroke="white" stroke-width="0.8"/>
+      </svg>
+
+      <!-- Logo -->
+      <div class="panel-logo">Smart<span>Sense</span> <span style="font-size:1rem;font-family:'DM Sans',sans-serif;color:rgba(255,255,255,0.7);font-weight:400;font-style:italic">AI</span></div>
+
+      <!-- Tagline -->
+      <div class="panel-tagline">
+        <h2>Your Wellness Journey Starts Here</h2>
+        <p>Join thousands of students using AI to detect stress early, build healthy habits, and excel academically.</p>
+      </div>
+
+      <!-- Stats -->
+      <div class="panel-stats">
+        <div class="pstat">
+          <div class="pstat-num">94%</div>
+          <div class="pstat-lbl">AI Accuracy</div>
+        </div>
+        <div class="pstat">
+          <div class="pstat-num">2.5K+</div>
+          <div class="pstat-lbl">Students</div>
+        </div>
+        <div class="pstat">
+          <div class="pstat-num">9</div>
+          <div class="pstat-lbl">Metrics</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Right form area ── -->
+    <div class="auth-form-area">
+
+      <!-- Tabs -->
+      <div class="auth-tabs" role="tablist">
+        <button class="auth-tab active" id="tab-login" onclick="switchTab('login')">
+          <i class="bi bi-box-arrow-in-right me-1"></i>Login
+        </button>
+        <button class="auth-tab" id="tab-register" onclick="switchTab('register')">
+          <i class="bi bi-person-plus me-1"></i>Register
+        </button>
+      </div>
+
+      <!-- ══════════ LOGIN PANE ══════════ -->
+      <div class="form-pane active" id="pane-login">
+        <div class="form-title">Welcome Back 👋</div>
+        <div class="form-subtitle">Sign in to access your wellness dashboard.</div>
+
+        <form id="loginForm" novalidate>
+          <!-- Email -->
+          <div class="ss-field">
+            <label class="ss-label" for="l-email">Email Address</label>
+            <div class="input-wrap">
+              <i class="bi bi-envelope input-icon"></i>
+              <input type="email" class="ss-input" id="l-email" placeholder="you@college.edu" autocomplete="email"/>
+            </div>
+            <div class="field-msg err" id="l-email-err">Please enter a valid email.</div>
+          </div>
+
+          <!-- Password -->
+          <div class="ss-field">
+            <label class="ss-label" for="l-pass">Password</label>
+            <div class="input-wrap">
+              <i class="bi bi-lock input-icon"></i>
+              <input type="password" class="ss-input" id="l-pass" placeholder="••••••••" autocomplete="current-password"/>
+              <button type="button" class="eye-toggle" onclick="toggleEye('l-pass','l-eye')">
+                <i class="bi bi-eye" id="l-eye"></i>
+              </button>
+            </div>
+            <div class="field-msg err" id="l-pass-err">Password is required.</div>
+          </div>
+
+          <!-- Remember + Forgot -->
+          <div class="auth-meta">
+            <div class="remember-wrap">
+              <input type="checkbox" class="ss-check" id="rememberMe"/>
+              <label class="remember-label" for="rememberMe">Remember me</label>
+            </div>
+            <a href="#" class="forgot-link" onclick="showForgot()">Forgot password?</a>
+          </div>
+
+          <!-- Submit -->
+          <button type="submit" class="ss-btn-submit">
+            <i class="bi bi-box-arrow-in-right"></i> Sign In
+          </button>
+
+          <!-- Divider -->
+          <div class="auth-divider">or continue with</div>
+
+          <!-- Social -->
+          <div class="social-auth">
+            <a href="#" class="soc-btn">
+              <svg width="18" height="18" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+                <path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.2l6.8-6.8C35.7 2.1 30.2 0 24 0 14.7 0 6.7 5.4 2.7 13.3l7.9 6.1C12.5 13 17.8 9.5 24 9.5z"/>
+                <path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.2-.4-4.7H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.5 5.8c4.4-4 7.1-10 7.1-17.3z"/>
+                <path fill="#FBBC05" d="M10.6 28.5c-.5-1.5-.8-3.2-.8-4.9s.3-3.4.8-4.9l-7.9-6.1C1 15.9 0 19.8 0 24s1 8.1 2.7 11.4l7.9-6.9z"/>
+                <path fill="#34A853" d="M24 48c6.2 0 11.4-2 15.2-5.5l-7.5-5.8c-2 1.3-4.6 2.1-7.7 2.1-6.2 0-11.5-4.2-13.4-9.8l-7.9 6.1C6.7 42.6 14.7 48 24 48z"/>
+              </svg>
+              Google
+            </a>
+            <a href="#" class="soc-btn">
+              <i class="bi bi-github" style="font-size:1.1rem"></i> GitHub
+            </a>
+          </div>
+
+          <div class="switch-text">
+            Don't have an account? <span class="switch-link" onclick="switchTab('register')">Create one free →</span>
+          </div>
+        </form>
+      </div>
+
+      <!-- ══════════ REGISTER PANE ══════════ -->
+      <div class="form-pane" id="pane-register">
+        <div class="form-title">Create Account 🚀</div>
+        <div class="form-subtitle">Join Smart Sense and start your wellness journey today.</div>
+
+        <form id="registerForm" novalidate>
+          <!-- Name row -->
+          <div class="row g-2">
+            <div class="col-6">
+              <div class="ss-field">
+                <label class="ss-label" for="r-fname">First Name</label>
+                <div class="input-wrap">
+                  <i class="bi bi-person input-icon"></i>
+                  <input type="text" class="ss-input" id="r-fname" placeholder="John"/>
+                </div>
+                <div class="field-msg err" id="r-fname-err">Required.</div>
+              </div>
+            </div>
+            <div class="col-6">
+              <div class="ss-field">
+                <label class="ss-label" for="r-lname">Last Name</label>
+                <div class="input-wrap">
+                  <i class="bi bi-person input-icon"></i>
+                  <input type="text" class="ss-input" id="r-lname" placeholder="Doe"/>
+                </div>
+                <div class="field-msg err" id="r-lname-err">Required.</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Email -->
+          <div class="ss-field">
+            <label class="ss-label" for="r-email">College Email</label>
+            <div class="input-wrap">
+              <i class="bi bi-envelope input-icon"></i>
+              <input type="email" class="ss-input" id="r-email" placeholder="you@college.edu"/>
+            </div>
+            <div class="field-msg err" id="r-email-err">Please enter a valid email.</div>
+          </div>
+
+          <!-- Student ID -->
+          <div class="ss-field">
+            <label class="ss-label" for="r-sid">Student ID</label>
+            <div class="input-wrap">
+              <i class="bi bi-credit-card-2-front input-icon"></i>
+              <input type="text" class="ss-input" id="r-sid" placeholder="e.g. CS2024001"/>
+            </div>
+            <div class="field-msg err" id="r-sid-err">Student ID is required.</div>
+          </div>
+
+          <!-- Password -->
+          <div class="ss-field">
+            <label class="ss-label" for="r-pass">Password</label>
+            <div class="input-wrap">
+              <i class="bi bi-lock input-icon"></i>
+              <input type="password" class="ss-input" id="r-pass" placeholder="Create a strong password" autocomplete="new-password" oninput="checkStrength(this.value)"/>
+              <button type="button" class="eye-toggle" onclick="toggleEye('r-pass','r-eye')">
+                <i class="bi bi-eye" id="r-eye"></i>
+              </button>
+            </div>
+            <div class="strength-bar"><div class="strength-fill" id="strengthFill"></div></div>
+            <div class="strength-label" id="strengthLabel">Enter a password</div>
+            <div class="field-msg err" id="r-pass-err">Min 8 characters with a number & symbol.</div>
+          </div>
+
+          <!-- Confirm password -->
+          <div class="ss-field">
+            <label class="ss-label" for="r-confirm">Confirm Password</label>
+            <div class="input-wrap">
+              <i class="bi bi-lock-fill input-icon"></i>
+              <input type="password" class="ss-input" id="r-confirm" placeholder="Repeat your password" autocomplete="new-password"/>
+              <button type="button" class="eye-toggle" onclick="toggleEye('r-confirm','r-ceye')">
+                <i class="bi bi-eye" id="r-ceye"></i>
+              </button>
+            </div>
+            <div class="field-msg err" id="r-confirm-err">Passwords do not match.</div>
+          </div>
+
+          <!-- Terms -->
+          <div class="terms-wrap">
+            <input type="checkbox" class="ss-check" id="r-terms" style="margin-top:3px"/>
+            <label class="terms-label" for="r-terms">
+              I agree to the <a href="#">Terms of Service</a> and
+              <a href="#">Privacy Policy</a>. My wellness data is handled securely and never shared.
+            </label>
+          </div>
+          <div class="field-msg err" id="r-terms-err" style="margin-top:0.3rem">You must accept the terms.</div>
+
+          <!-- Submit -->
+          <button type="submit" class="ss-btn-submit" style="margin-top:1.25rem">
+            <i class="bi bi-rocket-takeoff"></i> Create My Account
+          </button>
+
+          <div class="switch-text">
+            Already have an account? <span class="switch-link" onclick="switchTab('login')">Sign in →</span>
+          </div>
+        </form>
+      </div>
+
+    </div><!-- /auth-form-area -->
+  </div><!-- /auth-card -->
+</div><!-- /auth-wrapper -->
+
+<!-- ═══════════════════════════════════════
+     SUCCESS OVERLAYS
+═══════════════════════════════════════ -->
+<!-- Login success -->
+<div class="success-overlay" id="loginSuccess">
+  <div class="success-card">
+    <div class="success-icon"><i class="bi bi-check-lg"></i></div>
+    <h4>Welcome Back!</h4>
+    <p>You've signed in successfully. Redirecting to your wellness dashboard…</p>
+    <a class="btn-go" href="index.html#dashboard">
+      <i class="bi bi-speedometer2"></i> Go to Dashboard
+    </a>
+  </div>
+</div>
+
+<!-- Register success -->
+<div class="success-overlay" id="registerSuccess">
+  <div class="success-card">
+    <div class="success-icon" style="background:linear-gradient(135deg,#7c3aed,#06b6d4)">
+      <i class="bi bi-rocket-takeoff"></i>
+    </div>
+    <h4>Account Created! 🎉</h4>
+    <p>Welcome to Smart Sense! Your AI wellness journey begins now. Please sign in to continue.</p>
+    <button class="btn-go" onclick="closeSuccess('registerSuccess'); switchTab('login')">
+      <i class="bi bi-box-arrow-in-right"></i> Sign In Now
+    </button>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="ss-toast" id="ssToast"></div>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+/* ═══════════════════════════════════════
+   AUTH PAGE JAVASCRIPT
+═══════════════════════════════════════ */
+
+/* ── Dark / Light Mode ── */
+(function initTheme() {
+  const html  = document.documentElement;
+  const btn   = document.getElementById('themeToggle');
+  const icon  = document.getElementById('themeIcon');
+  const saved = localStorage.getItem('ss-theme');
+  const pref  = window.matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light';
+  applyTheme(saved || pref);
+
+  btn.addEventListener('click', () => {
+    const next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    applyTheme(next);
+    localStorage.setItem('ss-theme', next);
+  });
+
+  function applyTheme(t) {
+    html.setAttribute('data-theme', t);
+    icon.className = t === 'dark' ? 'bi bi-sun-fill' : 'bi bi-moon-fill';
+  }
+})();
+
+/* ── Floating Particles ── */
+(function particles() {
+  const colours = ['#7c3aed','#06b6d4','#a855f7','#3b82f6','#10b981'];
+  for (let i = 0; i < 14; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    const s = Math.random() * 5 + 2;
+    p.style.cssText = `width:${s}px;height:${s}px;left:${Math.random()*100}%;
+      background:${colours[~~(Math.random()*colours.length)]};
+      animation-duration:${Math.random()*12+8}s;
+      animation-delay:${Math.random()*8}s;`;
+    document.body.appendChild(p);
+  }
+})();
+
+/* ── Tab Switching ── */
+function switchTab(tab) {
+  document.querySelectorAll('.auth-tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.form-pane').forEach(p => p.classList.remove('active'));
+  document.getElementById('tab-' + tab).classList.add('active');
+  document.getElementById('pane-' + tab).classList.add('active');
+}
+
+/* ── Toggle Password Eye ── */
+function toggleEye(inputId, eyeId) {
+  const input = document.getElementById(inputId);
+  const eye   = document.getElementById(eyeId);
+  const show  = input.type === 'password';
+  input.type  = show ? 'text' : 'password';
+  eye.className = show ? 'bi bi-eye-slash' : 'bi bi-eye';
+}
+
+/* ── Password Strength ── */
+function checkStrength(val) {
+  const fill  = document.getElementById('strengthFill');
+  const label = document.getElementById('strengthLabel');
+  let score = 0;
+  if (val.length >= 8)          score++;
+  if (/[A-Z]/.test(val))        score++;
+  if (/[0-9]/.test(val))        score++;
+  if (/[^A-Za-z0-9]/.test(val)) score++;
+
+  const levels = [
+    { w:'0%',   bg:'#ef4444', txt:'Too short'  },
+    { w:'25%',  bg:'#ef4444', txt:'Weak'        },
+    { w:'50%',  bg:'#f59e0b', txt:'Fair'        },
+    { w:'75%',  bg:'#06b6d4', txt:'Good'        },
+    { w:'100%', bg:'#10b981', txt:'Strong ✅'   },
+  ];
+  const l = val.length === 0 ? levels[0] : levels[Math.min(score, 4)];
+  fill.style.width      = l.w;
+  fill.style.background = l.bg;
+  label.textContent     = l.txt;
+  label.style.color     = l.bg;
+}
+
+/* ── Validation helpers ── */
+function showErr(id, msg) {
+  const el = document.getElementById(id + '-err');
+  const inp = document.getElementById(id);
+  if (el)  { el.textContent = msg || el.textContent; el.classList.add('show'); }
+  if (inp) { inp.classList.add('is-invalid'); inp.classList.remove('is-valid'); }
+  return false;
+}
+function showOk(id) {
+  const el  = document.getElementById(id + '-err');
+  const inp = document.getElementById(id);
+  if (el)  el.classList.remove('show');
+  if (inp) { inp.classList.add('is-valid'); inp.classList.remove('is-invalid'); }
+  return true;
+}
+function getVal(id) { return (document.getElementById(id)?.value || '').trim(); }
+
+/* ── Ripple effect ── */
+function addRipple(btn) {
+  const ripple = document.createElement('span');
+  ripple.className = 'btn-ripple';
+  btn.appendChild(ripple);
+  setTimeout(() => ripple.remove(), 700);
+}
+
+/* ── LOGIN FORM ── */
+document.getElementById('loginForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  addRipple(this.querySelector('.ss-btn-submit'));
+
+  const email = getVal('l-email');
+  const pass  = getVal('l-pass');
+  let ok = true;
+
+  if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) ok = showErr('l-email') && ok;
+  else showOk('l-email');
+
+  if (!pass) ok = showErr('l-pass') && ok;
+  else showOk('l-pass');
+
+  if (!ok) return;
+
+  /* Simulate API call */
+  const btn = this.querySelector('.ss-btn-submit');
+  btn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Signing in…';
+  btn.disabled  = true;
+
+  setTimeout(() => {
+    btn.innerHTML = '<i class="bi bi-box-arrow-in-right"></i> Sign In';
+    btn.disabled  = false;
+    document.getElementById('loginSuccess').classList.add('show');
+  }, 1500);
+});
+
+/* ── REGISTER FORM ── */
+document.getElementById('registerForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  addRipple(this.querySelector('.ss-btn-submit'));
+
+  const fname   = getVal('r-fname');
+  const lname   = getVal('r-lname');
+  const email   = getVal('r-email');
+  const sid     = getVal('r-sid');
+  const pass    = document.getElementById('r-pass').value;
+  const confirm = document.getElementById('r-confirm').value;
+  const terms   = document.getElementById('r-terms').checked;
+  let ok = true;
+
+  if (!fname)                                        { showErr('r-fname'); ok = false; } else showOk('r-fname');
+  if (!lname)                                        { showErr('r-lname'); ok = false; } else showOk('r-lname');
+  if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { showErr('r-email'); ok = false; } else showOk('r-email');
+  if (!sid)                                          { showErr('r-sid'); ok = false; }   else showOk('r-sid');
+  if (!pass || pass.length < 8 || !/[0-9]/.test(pass) || !/[^A-Za-z0-9]/.test(pass)) {
+    showErr('r-pass', 'Min 8 chars, include a number and symbol.'); ok = false;
+  } else showOk('r-pass');
+  if (pass !== confirm)                              { showErr('r-confirm', 'Passwords do not match.'); ok = false; } else showOk('r-confirm');
+  if (!terms) {
+    document.getElementById('r-terms-err').classList.add('show'); ok = false;
+  } else {
+    document.getElementById('r-terms-err').classList.remove('show');
+  }
+
+  if (!ok) return;
+
+  const btn = this.querySelector('.ss-btn-submit');
+  btn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Creating account…';
+  btn.disabled  = true;
+
+  setTimeout(() => {
+    btn.innerHTML = '<i class="bi bi-rocket-takeoff"></i> Create My Account';
+    btn.disabled  = false;
+    document.getElementById('registerSuccess').classList.add('show');
+    showToast('✅ Account created! Welcome, ' + fname + '!');
+  }, 1800);
+});
+
+/* ── Close success overlay ── */
+function closeSuccess(id) {
+  document.getElementById(id).classList.remove('show');
+}
+
+/* ── Forgot password prompt ── */
+function showForgot() {
+  showToast('📧 Password reset link sent to your email!');
+}
+
+/* ── Toast ── */
+function showToast(msg) {
+  const toast = document.getElementById('ssToast');
+  toast.textContent = msg;
+  toast.classList.add('show');
+  setTimeout(() => toast.classList.remove('show'), 3500);
+}
+
+/* ── Clear field errors on input ── */
+document.querySelectorAll('.ss-input').forEach(inp => {
+  inp.addEventListener('input', () => {
+    inp.classList.remove('is-invalid');
+    const errEl = document.getElementById(inp.id + '-err');
+    if (errEl) errEl.classList.remove('show');
+  });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,1008 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Smart Sense – AI Stress Detection & Wellness</title>
+ 
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet"/>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=DM+Sans:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.2/dist/chart.umd.min.js"></script>
+ 
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+ 
+<!-- ═══════════════════════════════════════════════
+     LOADING SCREEN
+═══════════════════════════════════════════════ -->
+<div id="loader" class="loader-overlay">
+  <div class="loader-content">
+    <div class="loader-logo">Smart<span>Sense</span></div>
+    <div class="loader-bar"><div class="loader-fill"></div></div>
+    <p class="loader-text">Initializing AI Engine…</p>
+  </div>
+</div>
+ 
+<!-- ═══════════════════════════════════════════════
+     NAVBAR
+═══════════════════════════════════════════════ -->
+<nav class="navbar navbar-expand-lg ss-navbar sticky-top" id="mainNav">
+  <div class="container">
+    <!-- Logo -->
+    <a class="navbar-brand ss-brand" href="#home">
+      <span class="brand-icon"><i class="bi bi-activity"></i></span>
+      <span class="brand-text">Smart<span class="brand-accent">Sense</span></span>
+    </a>
+ 
+    <!-- Dark mode toggle + Login + Hamburger -->
+    <div class="d-flex align-items-center gap-2 ms-auto ms-lg-0 order-lg-last">
+      <a href="auth.html" class="btn ss-btn-primary btn-sm d-none d-lg-flex align-items-center gap-1" style="padding:0.4rem 1rem;font-size:0.82rem">
+        <i class="bi bi-person-circle"></i> Login
+      </a>
+      <button class="theme-toggle" id="themeToggle" title="Toggle dark mode">
+        <i class="bi bi-moon-fill" id="themeIcon"></i>
+      </button>
+      <button class="navbar-toggler ss-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+ 
+    <!-- Nav Links -->
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav mx-auto gap-lg-1">
+        <li class="nav-item"><a class="nav-link ss-link active" href="#home">Home</a></li>
+        <li class="nav-item"><a class="nav-link ss-link" href="#about">About</a></li>
+        <li class="nav-item"><a class="nav-link ss-link" href="#features">Features</a></li>
+        <li class="nav-item"><a class="nav-link ss-link" href="#prediction">Prediction</a></li>
+        <li class="nav-item"><a class="nav-link ss-link" href="#dashboard">Dashboard</a></li>
+        <li class="nav-item"><a class="nav-link ss-link" href="#recommendations">Wellness</a></li>
+        <li class="nav-item"><a class="nav-link ss-link" href="#team">Team</a></li>
+        <li class="nav-item"><a class="nav-link ss-link" href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+ 
+<!-- ═══════════════════════════════════════════════
+     HERO SECTION
+═══════════════════════════════════════════════ -->
+<section id="home" class="hero-section">
+  <!-- Animated background blobs -->
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="blob blob-3"></div>
+  <!-- Floating particles -->
+  <div class="particles" id="particles"></div>
+ 
+  <div class="container hero-container">
+    <div class="row align-items-center gy-5">
+      <!-- Left: Text -->
+      <div class="col-lg-6 hero-text reveal-left">
+        <div class="hero-badge mb-3">
+          <i class="bi bi-stars"></i> AI-Powered Mental Wellness
+        </div>
+        <h1 class="hero-heading">
+          AI-Based Early Mental<br>
+          <span class="gradient-text">Stress Detection</span><br>
+          System
+        </h1>
+        <p class="hero-sub">
+          Smart Sense uses advanced machine learning to analyze student behaviour,
+          detect stress patterns early, and deliver personalised wellness recommendations
+          — helping students perform better and feel stronger.
+        </p>
+        <div class="hero-stats row g-3 mb-4">
+          <div class="col-4">
+            <div class="stat-pill"><span class="stat-num" data-target="94">0</span>%<br><small>Accuracy</small></div>
+          </div>
+          <div class="col-4">
+            <div class="stat-pill"><span class="stat-num" data-target="2500">0</span>+<br><small>Students</small></div>
+          </div>
+          <div class="col-4">
+            <div class="stat-pill"><span class="stat-num" data-target="9">0</span><br><small>Metrics</small></div>
+          </div>
+        </div>
+        <div class="d-flex flex-wrap gap-3">
+          <a href="#prediction" class="btn ss-btn-primary">
+            <i class="bi bi-cpu me-2"></i>Predict Stress
+          </a>
+          <a href="#about" class="btn ss-btn-outline">
+            <i class="bi bi-play-circle me-2"></i>Learn More
+          </a>
+        </div>
+      </div>
+ 
+      <!-- Right: AI Illustration -->
+      <div class="col-lg-6 hero-visual reveal-right">
+        <div class="hero-card-wrapper">
+          <!-- Brain SVG illustration -->
+          <div class="ai-brain-card glass-card">
+            <div class="brain-ring ring-1"></div>
+            <div class="brain-ring ring-2"></div>
+            <div class="brain-ring ring-3"></div>
+            <div class="brain-center">
+              <svg viewBox="0 0 120 120" class="brain-svg" xmlns="http://www.w3.org/2000/svg">
+                <!-- Brain outline -->
+                <ellipse cx="60" cy="62" rx="38" ry="32" fill="none" stroke="url(#brainGrad)" stroke-width="2.5"/>
+                <ellipse cx="42" cy="55" rx="20" ry="22" fill="none" stroke="url(#brainGrad)" stroke-width="2"/>
+                <ellipse cx="78" cy="55" rx="20" ry="22" fill="none" stroke="url(#brainGrad)" stroke-width="2"/>
+                <!-- Neurons -->
+                <circle cx="40" cy="50" r="3" fill="#7c3aed" opacity="0.8"/>
+                <circle cx="60" cy="40" r="3" fill="#06b6d4" opacity="0.8"/>
+                <circle cx="80" cy="50" r="3" fill="#7c3aed" opacity="0.8"/>
+                <circle cx="50" cy="70" r="2.5" fill="#06b6d4" opacity="0.8"/>
+                <circle cx="70" cy="70" r="2.5" fill="#7c3aed" opacity="0.8"/>
+                <circle cx="60" cy="58" r="4" fill="#a855f7" opacity="0.9"/>
+                <!-- Neural connections -->
+                <line x1="40" y1="50" x2="60" y2="58" stroke="#7c3aed" stroke-width="1" opacity="0.5"/>
+                <line x1="60" y1="40" x2="60" y2="58" stroke="#06b6d4" stroke-width="1" opacity="0.5"/>
+                <line x1="80" y1="50" x2="60" y2="58" stroke="#7c3aed" stroke-width="1" opacity="0.5"/>
+                <line x1="50" y1="70" x2="60" y2="58" stroke="#06b6d4" stroke-width="1" opacity="0.5"/>
+                <line x1="70" y1="70" x2="60" y2="58" stroke="#7c3aed" stroke-width="1" opacity="0.5"/>
+                <defs>
+                  <linearGradient id="brainGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" style="stop-color:#7c3aed"/>
+                    <stop offset="100%" style="stop-color:#06b6d4"/>
+                  </linearGradient>
+                </defs>
+              </svg>
+            </div>
+            <!-- Floating mini cards -->
+            <div class="float-card fc-1 glass-card-sm">
+              <i class="bi bi-heart-pulse-fill text-danger"></i>
+              <span>Stress: <strong class="text-success">Low</strong></span>
+            </div>
+            <div class="float-card fc-2 glass-card-sm">
+              <i class="bi bi-moon-stars-fill text-primary"></i>
+              <span>Sleep: <strong>7.5h</strong></span>
+            </div>
+            <div class="float-card fc-3 glass-card-sm">
+              <i class="bi bi-graph-up-arrow text-info"></i>
+              <span>Wellness <strong>↑ 12%</strong></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- Wave divider -->
+  <div class="wave-divider">
+    <svg viewBox="0 0 1440 80" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0,40 C360,80 1080,0 1440,40 L1440,80 L0,80 Z" fill="var(--bg-body)"/>
+    </svg>
+  </div>
+</section>
+ 
+<!-- ═══════════════════════════════════════════════
+     ABOUT SECTION
+═══════════════════════════════════════════════ -->
+<section id="about" class="section-pad">
+  <div class="container">
+    <div class="section-header text-center mb-5 reveal-up">
+      <span class="section-badge">About Smart Sense</span>
+      <h2 class="section-title">Why Mental Wellness <span class="gradient-text">Matters</span></h2>
+      <p class="section-sub">
+        Early detection of academic stress can transform student outcomes. Smart Sense bridges AI intelligence
+        with compassionate wellness support.
+      </p>
+    </div>
+ 
+    <!-- About cards -->
+    <div class="row g-4 mb-5">
+      <div class="col-md-6 col-lg-3 reveal-up" style="--delay:0.1s">
+        <div class="about-card glass-card h-100">
+          <div class="about-icon icon-purple"><i class="bi bi-cpu-fill"></i></div>
+          <h5>AI Analysis</h5>
+          <p>Machine learning models trained on student behavioural data to detect stress with 94% accuracy.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3 reveal-up" style="--delay:0.2s">
+        <div class="about-card glass-card h-100">
+          <div class="about-icon icon-cyan"><i class="bi bi-activity"></i></div>
+          <h5>Stress Monitoring</h5>
+          <p>Continuous tracking of 9 key wellness metrics — sleep, study, mood, attendance, and more.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3 reveal-up" style="--delay:0.3s">
+        <div class="about-card glass-card h-100">
+          <div class="about-icon icon-blue"><i class="bi bi-shield-heart"></i></div>
+          <h5>Wellness Tracking</h5>
+          <p>Holistic dashboards that give students clear insights into their physical and mental wellbeing.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3 reveal-up" style="--delay:0.4s">
+        <div class="about-card glass-card h-100">
+          <div class="about-icon icon-teal"><i class="bi bi-stars"></i></div>
+          <h5>Personalised Recs</h5>
+          <p>Tailored meditation, exercise, and study tips based on your unique stress profile and habits.</p>
+        </div>
+      </div>
+    </div>
+ 
+    <!-- Mission row -->
+    <div class="row align-items-center g-5">
+      <div class="col-lg-6 reveal-left">
+        <div class="about-visual glass-card p-4">
+          <div class="row g-3">
+            <div class="col-6">
+              <div class="metric-card">
+                <div class="metric-circle" style="--pct:94;--clr:#7c3aed">
+                  <svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="34" fill="none" stroke="#e9d5ff" stroke-width="8"/><circle cx="40" cy="40" r="34" fill="none" stroke="#7c3aed" stroke-width="8" stroke-dasharray="213.6" stroke-dashoffset="calc(213.6 * (1 - 0.94))" stroke-linecap="round" transform="rotate(-90 40 40)"/></svg>
+                  <span>94%</span>
+                </div>
+                <p>AI Accuracy</p>
+              </div>
+            </div>
+            <div class="col-6">
+              <div class="metric-card">
+                <div class="metric-circle" style="--pct:78;--clr:#06b6d4">
+                  <svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="34" fill="none" stroke="#cffafe" stroke-width="8"/><circle cx="40" cy="40" r="34" fill="none" stroke="#06b6d4" stroke-width="8" stroke-dasharray="213.6" stroke-dashoffset="calc(213.6 * (1 - 0.78))" stroke-linecap="round" transform="rotate(-90 40 40)"/></svg>
+                  <span>78%</span>
+                </div>
+                <p>Stress Reduced</p>
+              </div>
+            </div>
+            <div class="col-6">
+              <div class="metric-card">
+                <div class="metric-circle" style="--pct:86;--clr:#10b981">
+                  <svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="34" fill="none" stroke="#d1fae5" stroke-width="8"/><circle cx="40" cy="40" r="34" fill="none" stroke="#10b981" stroke-width="8" stroke-dasharray="213.6" stroke-dashoffset="calc(213.6 * (1 - 0.86))" stroke-linecap="round" transform="rotate(-90 40 40)"/></svg>
+                  <span>86%</span>
+                </div>
+                <p>Sleep Quality</p>
+              </div>
+            </div>
+            <div class="col-6">
+              <div class="metric-card">
+                <div class="metric-circle" style="--pct:91;--clr:#f59e0b">
+                  <svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="34" fill="none" stroke="#fef3c7" stroke-width="8"/><circle cx="40" cy="40" r="34" fill="none" stroke="#f59e0b" stroke-width="8" stroke-dasharray="213.6" stroke-dashoffset="calc(213.6 * (1 - 0.91))" stroke-linecap="round" transform="rotate(-90 40 40)"/></svg>
+                  <span>91%</span>
+                </div>
+                <p>Student Sat.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-6 reveal-right">
+        <span class="section-badge">Our Mission</span>
+        <h3 class="mt-2 mb-3" style="font-family:'Space Grotesk',sans-serif;font-weight:700;">
+          Empowering Students Through <span class="gradient-text">Intelligent Wellness</span>
+        </h3>
+        <p class="text-secondary mb-4">
+          Over 70% of students experience significant stress during their academic journey, yet most
+          go undetected until it affects their performance and health. Smart Sense changes that by
+          predicting stress before it escalates — giving students and educators the power to act early.
+        </p>
+        <ul class="about-list">
+          <li><i class="bi bi-check-circle-fill text-purple"></i> Real-time multi-metric behavioural analysis</li>
+          <li><i class="bi bi-check-circle-fill text-cyan"></i> Evidence-based wellness recommendation engine</li>
+          <li><i class="bi bi-check-circle-fill text-purple"></i> Privacy-first, secure student data handling</li>
+          <li><i class="bi bi-check-circle-fill text-cyan"></i> Integrates with existing academic systems</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+ 
+<!-- ═══════════════════════════════════════════════
+     FEATURES SECTION
+═══════════════════════════════════════════════ -->
+<section id="features" class="section-pad features-section">
+  <div class="container">
+    <div class="section-header text-center mb-5 reveal-up">
+      <span class="section-badge">Platform Features</span>
+      <h2 class="section-title">Everything You Need for <span class="gradient-text">Wellness</span></h2>
+      <p class="section-sub">Comprehensive tools designed to support every dimension of student health.</p>
+    </div>
+ 
+    <div class="row g-4">
+      <!-- Feature cards -->
+      <div class="col-md-6 col-lg-3 reveal-up" style="--delay:0.05s">
+        <div class="feature-card glass-card h-100">
+          <div class="feature-icon" style="--ic:#7c3aed;--ib:#ede9fe"><i class="bi bi-cpu"></i></div>
+          <h6>Stress Prediction</h6>
+          <p>ML model analyses 9 inputs and classifies stress into low, moderate, or high with confidence score.</p>
+          <div class="feature-tag">ML · Prediction</div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3 reveal-up" style="--delay:0.1s">
+        <div class="feature-card glass-card h-100">
+          <div class="feature-icon" style="--ic:#06b6d4;--ib:#cffafe"><i class="bi bi-moon-stars"></i></div>
+          <h6>Sleep Analysis</h6>
+          <p>Track sleep patterns and receive AI-generated insights on how sleep quality affects academic performance.</p>
+          <div class="feature-tag">Health · Insights</div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3 reveal-up" style="--delay:0.15s">
+        <div class="feature-card glass-card h-100">
+          <div class="feature-icon" style="--ic:#f59e0b;--ib:#fef3c7"><i class="bi bi-book"></i></div>
+          <h6>Academic Pressure</h6>
+          <p>Monitor study hours, attendance, and exam pressure to detect burnout before it happens.</p>
+          <div class="feature-tag">Academic · Alert</div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3 reveal-up" style="--delay:0.2s">
+        <div class="feature-card glass-card h-100">
+          <div class="feature-icon" style="--ic:#ef4444;--ib:#fee2e2"><i class="bi bi-phone"></i></div>
+          <h6>Screen Time</h6>
+          <p>Analyse digital consumption and its correlation with mood, focus, and overall mental wellness.</p>
+          <div class="feature-tag">Digital · Wellness</div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3 reveal-up" style="--delay:0.25s">
+        <div class="feature-card glass-card h-100">
+          <div class="feature-icon" style="--ic:#10b981;--ib:#d1fae5"><i class="bi bi-bicycle"></i></div>
+          <h6>Physical Activity</h6>
+          <p>Track exercise frequency and duration; get personalised recommendations to boost endorphins.</p>
+          <div class="feature-tag">Fitness · Balance</div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3 reveal-up" style="--delay:0.3s">
+        <div class="feature-card glass-card h-100">
+          <div class="feature-icon" style="--ic:#8b5cf6;--ib:#ede9fe"><i class="bi bi-heart-pulse"></i></div>
+          <h6>Wellness Tips</h6>
+          <p>Curated evidence-based tips on meditation, hydration, breathing, and mindfulness practices.</p>
+          <div class="feature-tag">Mindfulness · Care</div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3 reveal-up" style="--delay:0.35s">
+        <div class="feature-card glass-card h-100">
+          <div class="feature-icon" style="--ic:#0ea5e9;--ib:#e0f2fe"><i class="bi bi-bar-chart-line"></i></div>
+          <h6>Dashboard Analytics</h6>
+          <p>Interactive weekly and monthly stress trend charts with sleep and activity overlays.</p>
+          <div class="feature-tag">Analytics · Charts</div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3 reveal-up" style="--delay:0.4s">
+        <div class="feature-card glass-card h-100">
+          <div class="feature-icon" style="--ic:#64748b;--ib:#f1f5f9"><i class="bi bi-shield-lock"></i></div>
+          <h6>Secure Data</h6>
+          <p>End-to-end encrypted student data with full GDPR compliance and privacy-first architecture.</p>
+          <div class="feature-tag">Security · Privacy</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+ 
+<!-- ═══════════════════════════════════════════════
+     STRESS PREDICTION FORM
+═══════════════════════════════════════════════ -->
+<section id="prediction" class="section-pad">
+  <div class="container">
+    <div class="section-header text-center mb-5 reveal-up">
+      <span class="section-badge">AI Prediction Engine</span>
+      <h2 class="section-title">Predict Your <span class="gradient-text">Stress Level</span></h2>
+      <p class="section-sub">Fill in today's wellness metrics and let our AI instantly assess your stress level.</p>
+    </div>
+ 
+    <div class="row g-4 justify-content-center">
+      <!-- Form -->
+      <div class="col-lg-7 reveal-left">
+        <div class="glass-card prediction-form-card p-4 p-md-5">
+          <form id="stressForm" novalidate>
+            <div class="row g-3">
+              <!-- Study Hours -->
+              <div class="col-md-6">
+                <label class="form-label ss-label"><i class="bi bi-book me-1"></i>Study Hours <small>(per day)</small></label>
+                <input type="number" class="form-control ss-input" id="studyHours" placeholder="e.g. 6" min="0" max="24" required/>
+                <div class="invalid-feedback">Please enter study hours (0–24).</div>
+              </div>
+              <!-- Sleep Hours -->
+              <div class="col-md-6">
+                <label class="form-label ss-label"><i class="bi bi-moon me-1"></i>Sleep Hours <small>(per night)</small></label>
+                <input type="number" class="form-control ss-input" id="sleepHours" placeholder="e.g. 7" min="0" max="24" required/>
+                <div class="invalid-feedback">Please enter sleep hours (0–24).</div>
+              </div>
+              <!-- Screen Time -->
+              <div class="col-md-6">
+                <label class="form-label ss-label"><i class="bi bi-phone me-1"></i>Screen Time <small>(hrs/day)</small></label>
+                <input type="number" class="form-control ss-input" id="screenTime" placeholder="e.g. 4" min="0" max="24" required/>
+                <div class="invalid-feedback">Please enter screen time (0–24).</div>
+              </div>
+              <!-- Attendance -->
+              <div class="col-md-6">
+                <label class="form-label ss-label"><i class="bi bi-calendar-check me-1"></i>Attendance <small>(%)</small></label>
+                <input type="number" class="form-control ss-input" id="attendance" placeholder="e.g. 85" min="0" max="100" required/>
+                <div class="invalid-feedback">Please enter attendance percentage (0–100).</div>
+              </div>
+              <!-- Physical Activity -->
+              <div class="col-md-6">
+                <label class="form-label ss-label"><i class="bi bi-bicycle me-1"></i>Physical Activity <small>(hrs/week)</small></label>
+                <input type="number" class="form-control ss-input" id="physActivity" placeholder="e.g. 3" min="0" max="40" required/>
+                <div class="invalid-feedback">Please enter physical activity hours (0–40).</div>
+              </div>
+              <!-- Academic Pressure -->
+              <div class="col-md-6">
+                <label class="form-label ss-label"><i class="bi bi-thermometer-high me-1"></i>Academic Pressure <small>(1–10)</small></label>
+                <input type="number" class="form-control ss-input" id="acadPressure" placeholder="e.g. 7" min="1" max="10" required/>
+                <div class="invalid-feedback">Please enter academic pressure (1–10).</div>
+              </div>
+              <!-- Social Interaction -->
+              <div class="col-md-6">
+                <label class="form-label ss-label"><i class="bi bi-people me-1"></i>Social Interaction <small>(1–10)</small></label>
+                <input type="number" class="form-control ss-input" id="socialLevel" placeholder="e.g. 6" min="1" max="10" required/>
+                <div class="invalid-feedback">Please enter social interaction score (1–10).</div>
+              </div>
+              <!-- Water Intake -->
+              <div class="col-md-6">
+                <label class="form-label ss-label"><i class="bi bi-droplet me-1"></i>Water Intake <small>(glasses/day)</small></label>
+                <input type="number" class="form-control ss-input" id="waterIntake" placeholder="e.g. 8" min="0" max="20" required/>
+                <div class="invalid-feedback">Please enter water intake (0–20 glasses).</div>
+              </div>
+              <!-- Mood Rating -->
+              <div class="col-12">
+                <label class="form-label ss-label"><i class="bi bi-emoji-smile me-1"></i>Mood Rating <small>(1–10) &nbsp;|&nbsp; Current: <strong id="moodVal">5</strong></small></label>
+                <input type="range" class="form-range ss-range" id="moodRating" min="1" max="10" value="5"/>
+                <div class="d-flex justify-content-between">
+                  <small class="text-muted">😔 Very Low</small>
+                  <small class="text-muted">😊 Excellent</small>
+                </div>
+              </div>
+            </div>
+ 
+            <div class="d-flex gap-3 mt-4">
+              <button type="submit" class="btn ss-btn-primary flex-fill">
+                <i class="bi bi-cpu me-2"></i>Predict Stress
+              </button>
+              <button type="button" class="btn ss-btn-outline" onclick="resetForm()">
+                <i class="bi bi-arrow-counterclockwise me-2"></i>Reset
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+ 
+      <!-- Result -->
+      <div class="col-lg-5 reveal-right">
+        <div class="glass-card result-card p-4 h-100" id="resultCard">
+          <!-- Idle state -->
+          <div id="resultIdle" class="result-idle text-center py-4">
+            <div class="idle-brain mb-3">
+              <i class="bi bi-cpu" style="font-size:3.5rem;color:var(--clr-purple-light)"></i>
+              <div class="pulse-ring"></div>
+            </div>
+            <h5 style="font-family:'Space Grotesk',sans-serif">Awaiting Input</h5>
+            <p class="text-secondary">Fill in your wellness data and click <strong>Predict Stress</strong> to get your AI assessment.</p>
+            <div class="idle-tips mt-4">
+              <div class="idle-tip"><i class="bi bi-check2-circle"></i> Honest data = accurate results</div>
+              <div class="idle-tip"><i class="bi bi-shield-check"></i> Your data stays private</div>
+              <div class="idle-tip"><i class="bi bi-lightning-charge"></i> Results in under 1 second</div>
+            </div>
+          </div>
+ 
+          <!-- Result state (hidden initially) -->
+          <div id="resultOutput" class="d-none">
+            <div class="result-header text-center mb-3">
+              <div class="result-badge" id="resultBadge">⬤ — Stress</div>
+              <h4 class="mt-2" id="resultLabel">Analyzing…</h4>
+              <p class="text-secondary mb-0" id="resultDesc"></p>
+            </div>
+ 
+            <div class="result-meter mb-4">
+              <div class="d-flex justify-content-between mb-1">
+                <small>Stress Index</small>
+                <small id="resultPct">0%</small>
+              </div>
+              <div class="progress ss-progress" style="height:14px">
+                <div class="progress-bar" id="resultBar" role="progressbar" style="width:0%"></div>
+              </div>
+            </div>
+ 
+            <div class="result-scores row g-2 mb-3">
+              <div class="col-6">
+                <div class="score-mini"><i class="bi bi-moon-stars"></i><span id="sc-sleep">—</span><small>Sleep</small></div>
+              </div>
+              <div class="col-6">
+                <div class="score-mini"><i class="bi bi-book"></i><span id="sc-study">—</span><small>Study</small></div>
+              </div>
+              <div class="col-6">
+                <div class="score-mini"><i class="bi bi-emoji-smile"></i><span id="sc-mood">—</span><small>Mood</small></div>
+              </div>
+              <div class="col-6">
+                <div class="score-mini"><i class="bi bi-bicycle"></i><span id="sc-activity">—</span><small>Activity</small></div>
+              </div>
+            </div>
+ 
+            <div class="result-confidence text-center">
+              <small class="text-secondary">Confidence Score</small>
+              <div class="confidence-bar mt-1">
+                <div class="conf-fill" id="confFill"></div>
+                <span id="confPct">—</span>
+              </div>
+            </div>
+ 
+            <div class="d-grid mt-4">
+              <a href="#recommendations" class="btn ss-btn-primary btn-sm">
+                <i class="bi bi-heart-pulse me-2"></i>View Wellness Tips
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+ 
+<!-- ═══════════════════════════════════════════════
+     DASHBOARD SECTION
+═══════════════════════════════════════════════ -->
+<section id="dashboard" class="section-pad features-section">
+  <div class="container">
+    <div class="section-header text-center mb-5 reveal-up">
+      <span class="section-badge">Analytics Dashboard</span>
+      <h2 class="section-title">Your Wellness <span class="gradient-text">Insights</span></h2>
+      <p class="section-sub">Visual analytics to help you understand your stress patterns and wellness trends.</p>
+    </div>
+ 
+    <!-- Stat tiles -->
+    <div class="row g-3 mb-4">
+      <div class="col-6 col-lg-3 reveal-up" style="--delay:0.05s">
+        <div class="dash-tile glass-card text-center">
+          <div class="dash-icon icon-purple"><i class="bi bi-activity"></i></div>
+          <div class="dash-num">72<span>%</span></div>
+          <div class="dash-label">Avg Wellness Score</div>
+          <div class="progress mt-2" style="height:4px"><div class="progress-bar bg-purple" style="width:72%"></div></div>
+        </div>
+      </div>
+      <div class="col-6 col-lg-3 reveal-up" style="--delay:0.1s">
+        <div class="dash-tile glass-card text-center">
+          <div class="dash-icon icon-cyan"><i class="bi bi-moon-stars"></i></div>
+          <div class="dash-num">6.8<span>h</span></div>
+          <div class="dash-label">Avg Sleep / Night</div>
+          <div class="progress mt-2" style="height:4px"><div class="progress-bar bg-cyan" style="width:68%"></div></div>
+        </div>
+      </div>
+      <div class="col-6 col-lg-3 reveal-up" style="--delay:0.15s">
+        <div class="dash-tile glass-card text-center">
+          <div class="dash-icon icon-blue"><i class="bi bi-book"></i></div>
+          <div class="dash-num">5.2<span>h</span></div>
+          <div class="dash-label">Avg Study / Day</div>
+          <div class="progress mt-2" style="height:4px"><div class="progress-bar bg-blue" style="width:52%"></div></div>
+        </div>
+      </div>
+      <div class="col-6 col-lg-3 reveal-up" style="--delay:0.2s">
+        <div class="dash-tile glass-card text-center">
+          <div class="dash-icon icon-green"><i class="bi bi-calendar-check"></i></div>
+          <div class="dash-num">84<span>%</span></div>
+          <div class="dash-label">Attendance Rate</div>
+          <div class="progress mt-2" style="height:4px"><div class="progress-bar bg-green" style="width:84%"></div></div>
+        </div>
+      </div>
+    </div>
+ 
+    <!-- Charts row -->
+    <div class="row g-4">
+      <!-- Weekly stress trend -->
+      <div class="col-lg-8 reveal-left">
+        <div class="glass-card chart-card p-4 h-100">
+          <div class="chart-header">
+            <h6><i class="bi bi-graph-up me-2 text-purple"></i>Weekly Stress Trend</h6>
+            <div class="chart-legend">
+              <span class="legend-dot" style="background:#7c3aed"></span>Stress
+              <span class="legend-dot ms-2" style="background:#06b6d4"></span>Wellness
+            </div>
+          </div>
+          <div style="position:relative;height:220px">
+            <canvas id="stressChart"></canvas>
+          </div>
+        </div>
+      </div>
+ 
+      <!-- Sleep donut -->
+      <div class="col-lg-4 reveal-right">
+        <div class="glass-card chart-card p-4 h-100">
+          <div class="chart-header">
+            <h6><i class="bi bi-moon me-2 text-cyan"></i>Sleep Quality</h6>
+          </div>
+          <div style="position:relative;height:180px;display:flex;align-items:center;justify-content:center">
+            <canvas id="sleepChart"></canvas>
+          </div>
+          <div class="sleep-legend mt-2">
+            <div class="sl-item"><span style="background:#7c3aed"></span>Deep (38%)</div>
+            <div class="sl-item"><span style="background:#06b6d4"></span>Light (45%)</div>
+            <div class="sl-item"><span style="background:#f59e0b"></span>REM (17%)</div>
+          </div>
+        </div>
+      </div>
+ 
+      <!-- Study vs Stress bar -->
+      <div class="col-lg-6 reveal-left">
+        <div class="glass-card chart-card p-4">
+          <div class="chart-header">
+            <h6><i class="bi bi-bar-chart me-2 text-blue"></i>Study Hours vs Stress</h6>
+          </div>
+          <div style="position:relative;height:200px">
+            <canvas id="studyStressChart"></canvas>
+          </div>
+        </div>
+      </div>
+ 
+      <!-- Activity progress bars -->
+      <div class="col-lg-6 reveal-right">
+        <div class="glass-card chart-card p-4">
+          <h6 class="mb-3"><i class="bi bi-lightning me-2 text-amber"></i>Activity Summary This Week</h6>
+          <div class="activity-bars">
+            <div class="act-item">
+              <div class="act-label"><i class="bi bi-bicycle"></i> Cycling</div>
+              <div class="progress flex-fill" style="height:10px"><div class="progress-bar bg-purple" style="width:75%"></div></div>
+              <small>75%</small>
+            </div>
+            <div class="act-item">
+              <div class="act-label"><i class="bi bi-person-walking"></i> Walking</div>
+              <div class="progress flex-fill" style="height:10px"><div class="progress-bar bg-cyan" style="width:88%"></div></div>
+              <small>88%</small>
+            </div>
+            <div class="act-item">
+              <div class="act-label"><i class="bi bi-droplet"></i> Hydration</div>
+              <div class="progress flex-fill" style="height:10px"><div class="progress-bar bg-blue" style="width:60%"></div></div>
+              <small>60%</small>
+            </div>
+            <div class="act-item">
+              <div class="act-label"><i class="bi bi-heart-pulse"></i> Meditation</div>
+              <div class="progress flex-fill" style="height:10px"><div class="progress-bar bg-green" style="width:45%"></div></div>
+              <small>45%</small>
+            </div>
+            <div class="act-item">
+              <div class="act-label"><i class="bi bi-people"></i> Socialising</div>
+              <div class="progress flex-fill" style="height:10px"><div class="progress-bar bg-amber" style="width:65%"></div></div>
+              <small>65%</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+ 
+<!-- ═══════════════════════════════════════════════
+     WELLNESS RECOMMENDATIONS
+═══════════════════════════════════════════════ -->
+<section id="recommendations" class="section-pad">
+  <div class="container">
+    <div class="section-header text-center mb-5 reveal-up">
+      <span class="section-badge">Personalised Wellness</span>
+      <h2 class="section-title">Your Wellness <span class="gradient-text">Recommendations</span></h2>
+      <p class="section-sub">Science-backed tips to reduce stress, improve focus, and boost your overall wellbeing.</p>
+    </div>
+ 
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-4 reveal-up" style="--delay:0.05s">
+        <div class="rec-card glass-card h-100" style="--rc-clr:#7c3aed;--rc-bg:#ede9fe">
+          <div class="rec-icon"><i class="bi bi-wind"></i></div>
+          <h5>Breathing Exercises</h5>
+          <p>Practice the 4-7-8 technique: inhale 4s, hold 7s, exhale 8s. Repeat 3x to calm your nervous system instantly.</p>
+          <ul class="rec-tips">
+            <li>Box breathing for focus</li>
+            <li>Diaphragmatic breathing</li>
+            <li>Try apps: Calm, Headspace</li>
+          </ul>
+          <div class="rec-badge">Immediate Relief</div>
+        </div>
+      </div>
+ 
+      <div class="col-md-6 col-lg-4 reveal-up" style="--delay:0.1s">
+        <div class="rec-card glass-card h-100" style="--rc-clr:#06b6d4;--rc-bg:#cffafe">
+          <div class="rec-icon"><i class="bi bi-moon-stars"></i></div>
+          <h5>Sleep Improvement</h5>
+          <p>Quality sleep is your brain's reset button. Optimising your sleep schedule dramatically reduces stress levels.</p>
+          <ul class="rec-tips">
+            <li>Aim for 7–9 hours nightly</li>
+            <li>No screens 1hr before bed</li>
+            <li>Keep consistent sleep times</li>
+          </ul>
+          <div class="rec-badge">Recovery</div>
+        </div>
+      </div>
+ 
+      <div class="col-md-6 col-lg-4 reveal-up" style="--delay:0.15s">
+        <div class="rec-card glass-card h-100" style="--rc-clr:#10b981;--rc-bg:#d1fae5">
+          <div class="rec-icon"><i class="bi bi-bicycle"></i></div>
+          <h5>Exercise</h5>
+          <p>30 minutes of moderate exercise releases endorphins — nature's stress relievers — and improves cognitive function.</p>
+          <ul class="rec-tips">
+            <li>Walk after study sessions</li>
+            <li>Yoga for mind-body balance</li>
+            <li>Dance or swim for fun fitness</li>
+          </ul>
+          <div class="rec-badge">Energy Boost</div>
+        </div>
+      </div>
+ 
+      <div class="col-md-6 col-lg-4 reveal-up" style="--delay:0.2s">
+        <div class="rec-card glass-card h-100" style="--rc-clr:#f59e0b;--rc-bg:#fef3c7">
+          <div class="rec-icon"><i class="bi bi-clock-history"></i></div>
+          <h5>Time Management</h5>
+          <p>Structure reduces anxiety. Using proven time-blocking techniques turns overwhelming tasks into manageable steps.</p>
+          <ul class="rec-tips">
+            <li>Pomodoro: 25 min focus blocks</li>
+            <li>Prioritise with Eisenhower matrix</li>
+            <li>Weekly planning every Sunday</li>
+          </ul>
+          <div class="rec-badge">Productivity</div>
+        </div>
+      </div>
+ 
+      <div class="col-md-6 col-lg-4 reveal-up" style="--delay:0.25s">
+        <div class="rec-card glass-card h-100" style="--rc-clr:#8b5cf6;--rc-bg:#ede9fe">
+          <div class="rec-icon"><i class="bi bi-peace"></i></div>
+          <h5>Meditation</h5>
+          <p>Just 10 minutes of daily mindfulness meditation reduces cortisol levels by up to 22%, improving emotional resilience.</p>
+          <ul class="rec-tips">
+            <li>Body scan meditation</li>
+            <li>Loving-kindness practice</li>
+            <li>Guided sessions on Insight Timer</li>
+          </ul>
+          <div class="rec-badge">Mindfulness</div>
+        </div>
+      </div>
+ 
+      <div class="col-md-6 col-lg-4 reveal-up" style="--delay:0.3s">
+        <div class="rec-card glass-card h-100" style="--rc-clr:#ec4899;--rc-bg:#fce7f3">
+          <div class="rec-icon"><i class="bi bi-stars"></i></div>
+          <h5>Motivation Boost</h5>
+          <p class="fst-italic">"You don't have to be great to get started, but you have to get started to be great." — Les Brown</p>
+          <ul class="rec-tips">
+            <li>Celebrate small wins daily</li>
+            <li>Visualise your future success</li>
+            <li>Surround yourself with positivity</li>
+          </ul>
+          <div class="rec-badge">Mindset</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+ 
+<!-- ═══════════════════════════════════════════════
+     TEAM SECTION
+═══════════════════════════════════════════════ -->
+<section id="team" class="section-pad features-section">
+  <div class="container">
+    <div class="section-header text-center mb-5 reveal-up">
+      <span class="section-badge">Our Team</span>
+      <h2 class="section-title">Meet the <span class="gradient-text">Builders</span></h2>
+      <p class="section-sub">The passionate final-year students behind Smart Sense.</p>
+    </div>
+ 
+    <div class="row g-4 justify-content-center">
+      <!-- Member 1 -->
+      <div class="col-sm-6 col-lg-3 reveal-up" style="--delay:0.05s">
+        <div class="team-card glass-card text-center">
+          <div class="team-avatar" style="--av-clr:#7c3aed">
+            <span>AK</span>
+          </div>
+          <h6 class="team-name">Aryan Kumar</h6>
+          <div class="team-role">ML Engineer</div>
+          <p class="team-bio">Model training, dataset curation, backend API integration with Flask.</p>
+          <div class="team-skills">
+            <span>Python</span><span>ML</span><span>Flask</span>
+          </div>
+          <div class="team-social">
+            <a href="#"><i class="bi bi-linkedin"></i></a>
+            <a href="#"><i class="bi bi-github"></i></a>
+            <a href="#"><i class="bi bi-envelope"></i></a>
+          </div>
+        </div>
+      </div>
+ 
+      <!-- Member 2 -->
+      <div class="col-sm-6 col-lg-3 reveal-up" style="--delay:0.15s">
+        <div class="team-card glass-card text-center">
+          <div class="team-avatar" style="--av-clr:#06b6d4">
+            <span>PS</span>
+          </div>
+          <h6 class="team-name">Priya Sharma</h6>
+          <div class="team-role">Data Analyst</div>
+          <p class="team-bio">Data collection, preprocessing, statistical analysis and model evaluation.</p>
+          <div class="team-skills">
+            <span>Pandas</span><span>Sklearn</span><span>EDA</span>
+          </div>
+          <div class="team-social">
+            <a href="#"><i class="bi bi-linkedin"></i></a>
+            <a href="#"><i class="bi bi-github"></i></a>
+            <a href="#"><i class="bi bi-envelope"></i></a>
+          </div>
+        </div>
+      </div>
+ 
+      <!-- Member 3 — Frontend Dev (HIGHLIGHTED) -->
+      <div class="col-sm-6 col-lg-3 reveal-up" style="--delay:0.25s">
+        <div class="team-card glass-card text-center team-featured">
+          <div class="featured-crown"><i class="bi bi-star-fill"></i> Frontend Lead</div>
+          <div class="team-avatar" style="--av-clr:#a855f7">
+            <span>RV</span>
+          </div>
+          <h6 class="team-name">Rohan Verma</h6>
+          <div class="team-role">Frontend Developer</div>
+          <p class="team-bio">Full website UI/UX — HTML5, CSS3, Bootstrap 5, animations and user experience design.</p>
+          <div class="team-skills">
+            <span>HTML5</span><span>CSS3</span><span>Bootstrap</span><span>JS</span>
+          </div>
+          <div class="team-resp">
+            <div><i class="bi bi-check2-circle"></i> Frontend Development</div>
+            <div><i class="bi bi-check2-circle"></i> UI/UX Design</div>
+            <div><i class="bi bi-check2-circle"></i> Layout Styling</div>
+            <div><i class="bi bi-check2-circle"></i> User Experience</div>
+          </div>
+          <div class="team-social">
+            <a href="#"><i class="bi bi-linkedin"></i></a>
+            <a href="#"><i class="bi bi-github"></i></a>
+            <a href="#"><i class="bi bi-envelope"></i></a>
+          </div>
+        </div>
+      </div>
+ 
+      <!-- Member 4 -->
+      <div class="col-sm-6 col-lg-3 reveal-up" style="--delay:0.35s">
+        <div class="team-card glass-card text-center">
+          <div class="team-avatar" style="--av-clr:#10b981">
+            <span>NP</span>
+          </div>
+          <h6 class="team-name">Neha Patel</h6>
+          <div class="team-role">Project Manager</div>
+          <p class="team-bio">Documentation, research, testing, deployment and project coordination.</p>
+          <div class="team-skills">
+            <span>Research</span><span>Docs</span><span>QA</span>
+          </div>
+          <div class="team-social">
+            <a href="#"><i class="bi bi-linkedin"></i></a>
+            <a href="#"><i class="bi bi-github"></i></a>
+            <a href="#"><i class="bi bi-envelope"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+ 
+<!-- ═══════════════════════════════════════════════
+     CONTACT SECTION
+═══════════════════════════════════════════════ -->
+<section id="contact" class="section-pad">
+  <div class="container">
+    <div class="section-header text-center mb-5 reveal-up">
+      <span class="section-badge">Get In Touch</span>
+      <h2 class="section-title">Contact <span class="gradient-text">Us</span></h2>
+      <p class="section-sub">Questions, feedback, or collaboration ideas? We'd love to hear from you.</p>
+    </div>
+ 
+    <div class="row g-4 justify-content-center">
+      <!-- Contact info -->
+      <div class="col-lg-4 reveal-left">
+        <div class="glass-card contact-info-card p-4 h-100">
+          <h5 class="mb-4" style="font-family:'Space Grotesk',sans-serif">Reach Out</h5>
+          <div class="contact-item">
+            <div class="ci-icon" style="--ci:#7c3aed"><i class="bi bi-envelope-fill"></i></div>
+            <div>
+              <small class="text-secondary">Email</small>
+              <p class="mb-0">smartsense@college.edu</p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="ci-icon" style="--ci:#06b6d4"><i class="bi bi-geo-alt-fill"></i></div>
+            <div>
+              <small class="text-secondary">Location</small>
+              <p class="mb-0">Computer Science Dept, ABC College</p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="ci-icon" style="--ci:#10b981"><i class="bi bi-github"></i></div>
+            <div>
+              <small class="text-secondary">GitHub</small>
+              <p class="mb-0">github.com/smartsense-ai</p>
+            </div>
+          </div>
+          <div class="social-links mt-4">
+            <a href="#" class="soc-btn"><i class="bi bi-linkedin"></i></a>
+            <a href="#" class="soc-btn"><i class="bi bi-github"></i></a>
+            <a href="#" class="soc-btn"><i class="bi bi-twitter-x"></i></a>
+            <a href="#" class="soc-btn"><i class="bi bi-instagram"></i></a>
+          </div>
+        </div>
+      </div>
+ 
+      <!-- Contact form -->
+      <div class="col-lg-6 reveal-right">
+        <div class="glass-card p-4 p-md-5">
+          <form id="contactForm" novalidate>
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label class="form-label ss-label">Your Name</label>
+                <input type="text" class="form-control ss-input" placeholder="John Doe" required/>
+                <div class="invalid-feedback">Please enter your name.</div>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label ss-label">Email Address</label>
+                <input type="email" class="form-control ss-input" placeholder="john@example.com" required/>
+                <div class="invalid-feedback">Please enter a valid email.</div>
+              </div>
+              <div class="col-12">
+                <label class="form-label ss-label">Subject</label>
+                <input type="text" class="form-control ss-input" placeholder="Project Collaboration" required/>
+                <div class="invalid-feedback">Please enter a subject.</div>
+              </div>
+              <div class="col-12">
+                <label class="form-label ss-label">Message</label>
+                <textarea class="form-control ss-input" rows="5" placeholder="Tell us about your query…" required></textarea>
+                <div class="invalid-feedback">Please enter your message.</div>
+              </div>
+            </div>
+            <button type="submit" class="btn ss-btn-primary w-100 mt-3">
+              <i class="bi bi-send me-2"></i>Send Message
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+ 
+<!-- ═══════════════════════════════════════════════
+     FOOTER
+═══════════════════════════════════════════════ -->
+<footer class="ss-footer">
+  <div class="container">
+    <div class="row gy-4">
+      <div class="col-lg-4">
+        <div class="footer-brand mb-2">
+          <span class="brand-icon"><i class="bi bi-activity"></i></span>
+          <span class="brand-text">Smart<span class="brand-accent">Sense</span></span>
+        </div>
+        <p class="footer-desc">AI-Based Early Mental Stress Detection & Wellness Recommendation System. Built by students, for students.</p>
+        <div class="footer-social">
+          <a href="#"><i class="bi bi-linkedin"></i></a>
+          <a href="#"><i class="bi bi-github"></i></a>
+          <a href="#"><i class="bi bi-twitter-x"></i></a>
+          <a href="#"><i class="bi bi-instagram"></i></a>
+        </div>
+      </div>
+      <div class="col-6 col-lg-2 offset-lg-1">
+        <h6 class="footer-heading">Navigation</h6>
+        <ul class="footer-links">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#prediction">Prediction</a></li>
+        </ul>
+      </div>
+      <div class="col-6 col-lg-2">
+        <h6 class="footer-heading">Platform</h6>
+        <ul class="footer-links">
+          <li><a href="#dashboard">Dashboard</a></li>
+          <li><a href="#recommendations">Wellness</a></li>
+          <li><a href="#team">Team</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-3">
+        <h6 class="footer-heading">Project Info</h6>
+        <p class="footer-desc">Final Year B.Tech CS Project<br>Academic Year 2025–26</p>
+        <div class="tech-badges">
+          <span>ML</span><span>Bootstrap</span><span>Chart.js</span><span>HTML5</span>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 SmartSense AI. Built with <i class="bi bi-heart-fill text-danger"></i> for student wellness.</p>
+      <p class="text-secondary" style="font-size:0.8rem">This is a college project. Not a substitute for professional mental health support.</p>
+    </div>
+  </div>
+</footer>
+ 
+<!-- Back to top -->
+<button class="back-to-top" id="backToTop" title="Back to top">
+  <i class="bi bi-arrow-up"></i>
+</button>
+ 
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
